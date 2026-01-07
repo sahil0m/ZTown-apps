@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "QuickWear Partner",
+    "slug": "quickwear-partner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.quickwear.partner"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#00C853"
+      },
+      "package": "com.quickwear.partner"
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png",
+      "name": "QuickWear Partner",
+      "shortName": "QuickWear Partner",
+      "lang": "en",
+      "scope": "/",
+      "themeColor": "#00C853",
+      "backgroundColor": "#FFFFFF",
+      "display": "standalone",
+      "orientation": "portrait",
+      "startUrl": "/",
+      "description": "Shop Management App for QuickWear Partners",
+      "build": {
+        "publicPath": "/"
+      }
+    }
+  }
+}
+

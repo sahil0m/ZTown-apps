@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "QuickWear",
+    "slug": "quickwear-customer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#00C853"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.quickwear.customer"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#00C853"
+      },
+      "package": "com.quickwear.customer"
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png",
+      "name": "QuickWear",
+      "shortName": "QuickWear",
+      "lang": "en",
+      "scope": "/",
+      "themeColor": "#00C853",
+      "backgroundColor": "#FFFFFF",
+      "display": "standalone",
+      "orientation": "portrait",
+      "startUrl": "/",
+      "description": "Fast Fashion Delivery App - Get fashion items in 30 minutes",
+      "build": {
+        "publicPath": "/"
+      }
+    }
+  }
+}

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="QuickWear - Fast Fashion Delivery App" />
+  <meta name="theme-color" content="#00C853" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="QuickWear" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>QuickWear - Fast Fashion Delivery</title>
+  
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      width: 100vw !important;
+      height: 100vh !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      touch-action: pan-x pan-y;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: none;
+      background-color: #2A2A2A !important;
+    }
+    
+    #app-wrapper {
+      width: 100vw !important;
+      height: 100vh !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background-color: #2A2A2A !important;
+      overflow: hidden !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+    }
+    
+    #root {
+      width: 428px !important;
+      max-width: 428px !important;
+      height: 926px !important;
+      max-height: 926px !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      position: relative !important;
+      background-color: #111827 !important;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.5) !important;
+      border-radius: 0 !important;
+      flex-shrink: 0 !important;
+    }
+    
+    /* Ensure all nested divs respect container */
+    #root > div {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      overflow: hidden !important;
+      position: relative !important;
+    }
+    
+    /* Prevent React Native Web from breaking out */
+    #root > div > div,
+    #root > div > div > div {
+      max-width: 428px !important;
+      width: 100% !important;
+    }
+    
+    /* Force all View and ScrollView components to respect container */
+    [class*="View"],
+    [class*="ScrollView"],
+    [class*="GestureHandler"],
+    div[style*="width"] {
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    
+    /* Prevent any element from exceeding container width */
+    #root * {
+      max-width: 100% !important;
+    }
+    
+    /* On larger screens, show mobile-like preview with frame */
+    @media (min-width: 500px) {
+      html, body {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%) !important;
+      }
+      
+      #app-wrapper {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%) !important;
+      }
+      
+      #root {
+        width: 428px !important;
+        max-width: 428px !important;
+        border-radius: 20px !important;
+        margin: 20px auto !important;
+        height: calc(100vh - 40px) !important;
+        max-height: 926px !important;
+        border: 8px solid #1a1a1a !important;
+        border-top-width: 40px !important;
+        box-shadow: 0 0 80px rgba(0, 0, 0, 0.8), 0 20px 60px rgba(0, 0, 0, 0.6) !important;
+      }
+      
+      /* Fake notch/status bar for mobile preview look */
+      #root::before {
+        content: '';
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 25px;
+        background-color: #000;
+        border-radius: 0 0 20px 20px;
+        z-index: 10000;
+        pointer-events: none;
+      }
+    }
+    
+    /* Ensure full width on mobile devices */
+    @media (max-width: 499px) {
+      #root {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+    }
+    
+    /* Prevent text selection on mobile */
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    
+    /* Smooth scrolling */
+    * {
+      scroll-behavior: smooth;
+    }
+    
+    /* Loading screen */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #00C853 0%, #00E676 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      flex-direction: column;
+    }
+    
+    .loading-screen.hidden {
+      display: none;
+    }
+    
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .loading-text {
+      color: #FFFFFF;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    
+    /* Native app feel */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #2A2A2A;
+    }
+    
+    /* Mobile preview styling */
+    @media (min-width: 500px) {
+      html, body {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+      }
+      
+      #root > div {
+        border: 8px solid #1a1a1a;
+        border-top-width: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 80px rgba(0, 0, 0, 0.8), 0 20px 60px rgba(0, 0, 0, 0.6);
+      }
+      
+      /* Fake notch/status bar */
+      #root > div::before {
+        content: '';
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 25px;
+        background-color: #000;
+        border-radius: 0 0 20px 20px;
+        z-index: 10000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-wrapper" style="width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; background-color: #2A2A2A; overflow: hidden;">
+      <div id="root" style="width: 428px !important; max-width: 428px !important; height: 926px !important; max-height: 926px !important; margin: 0 auto !important; background-color: #111827 !important; overflow: hidden !important; position: relative !important; flex-shrink: 0 !important;">
+      <div class="loading-screen" id="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">QuickWear</div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Force mobile app preview styling - CENTERED
+    function enforceMobilePreview() {
+      const wrapper = document.getElementById('app-wrapper');
+      const root = document.getElementById('root');
+      
+      if (!wrapper || !root) return;
+      
+      // Force wrapper to center
+      wrapper.style.setProperty('width', '100vw', 'important');
+      wrapper.style.setProperty('height', '100vh', 'important');
+      wrapper.style.setProperty('display', 'flex', 'important');
+      wrapper.style.setProperty('align-items', 'center', 'important');
+      wrapper.style.setProperty('justify-content', 'center', 'important');
+      wrapper.style.setProperty('background-color', '#2A2A2A', 'important');
+      wrapper.style.setProperty('position', 'fixed', 'important');
+      wrapper.style.setProperty('top', '0', 'important');
+      wrapper.style.setProperty('left', '0', 'important');
+      wrapper.style.setProperty('right', '0', 'important');
+      wrapper.style.setProperty('bottom', '0', 'important');
+      wrapper.style.setProperty('overflow', 'hidden', 'important');
+      
+      // Force root to mobile size
+      const isDesktop = window.innerWidth >= 500;
+      
+      if (isDesktop) {
+        root.style.setProperty('width', '428px', 'important');
+        root.style.setProperty('max-width', '428px', 'important');
+        root.style.setProperty('height', 'calc(100vh - 40px)', 'important');
+        root.style.setProperty('max-height', '926px', 'important');
+        root.style.setProperty('border-radius', '20px', 'important');
+        root.style.setProperty('margin', '20px auto', 'important');
+        root.style.setProperty('border', '8px solid #1a1a1a', 'important');
+        root.style.setProperty('border-top-width', '40px', 'important');
+        root.style.setProperty('box-shadow', '0 0 80px rgba(0, 0, 0, 0.8), 0 20px 60px rgba(0, 0, 0, 0.6)', 'important');
+      } else {
+        root.style.setProperty('width', '100%', 'important');
+        root.style.setProperty('max-width', '100%', 'important');
+        root.style.setProperty('height', '100vh', 'important');
+        root.style.setProperty('max-height', '100vh', 'important');
+        root.style.setProperty('border-radius', '0', 'important');
+        root.style.setProperty('margin', '0', 'important');
+      }
+      
+      root.style.setProperty('background-color', '#111827', 'important');
+      root.style.setProperty('overflow', 'hidden', 'important');
+      root.style.setProperty('position', 'relative', 'important');
+      root.style.setProperty('flex-shrink', '0', 'important');
+      
+      // Force ALL nested elements to respect container
+      const allElements = root.querySelectorAll('*');
+      allElements.forEach(el => {
+        if (el !== root && el !== wrapper && el.parentElement) {
+          el.style.setProperty('max-width', '100%', 'important');
+          el.style.setProperty('box-sizing', 'border-box', 'important');
+          
+          // Check if element is trying to break out
+          const rect = el.getBoundingClientRect();
+          if (rect.width > 428) {
+            el.style.setProperty('width', '100%', 'important');
+            el.style.setProperty('max-width', '428px', 'important');
+          }
+        }
+      });
+    }
+    
+    // Run immediately and on DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        enforceMobilePreview();
+      });
+    } else {
+      enforceMobilePreview();
+    }
+    
+    // Hide loading screen when React app loads
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loading = document.getElementById('loading-screen');
+        if (loading) {
+          loading.classList.add('hidden');
+        }
+        enforceMobilePreview();
+      }, 500);
+    });
+    
+    // Re-enforce on resize
+    window.addEventListener('resize', () => {
+      enforceMobilePreview();
+    });
+    
+    // Also enforce immediately
+    enforceMobilePreview();
+    
+    // Run every 100ms for first 3 seconds to catch any late renders
+    let earlyEnforceCount = 0;
+    const earlyEnforceInterval = setInterval(() => {
+      enforceMobilePreview();
+      earlyEnforceCount++;
+      if (earlyEnforceCount > 30) {
+        clearInterval(earlyEnforceInterval);
+      }
+    }, 100);
+    
+    // Use MutationObserver to ensure styling persists after React renders
+    let observerTimeout;
+    const observer = new MutationObserver(() => {
+      // Debounce to avoid too many calls
+      clearTimeout(observerTimeout);
+      observerTimeout = setTimeout(() => {
+        enforceMobilePreview();
+      }, 50);
+    });
+    
+    // Observe the root element for changes
+    setTimeout(() => {
+      const root = document.getElementById('root');
+      if (root) {
+        observer.observe(root, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['style', 'class', 'width', 'height']
+        });
+        // Also observe body and html for any changes
+        observer.observe(document.body, {
+          attributes: true,
+          attributeFilter: ['style']
+        });
+      }
+    }, 100);
+    
+    // Run enforceMobilePreview more frequently initially
+    let enforceCount = 0;
+    const enforceInterval = setInterval(() => {
+      enforceMobilePreview();
+      enforceCount++;
+      if (enforceCount > 10) {
+        clearInterval(enforceInterval);
+      }
+    }, 200);
+    
+    // Prevent zoom on double tap (mobile)
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', function(event) {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        event.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, false);
+    
+    // Prevent pull-to-refresh on mobile browsers
+    let touchStartY = 0;
+    document.addEventListener('touchstart', function(e) {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    
+    document.addEventListener('touchmove', function(e) {
+      const touchY = e.touches[0].clientY;
+      const touchDiff = touchY - touchStartY;
+      if (touchDiff > 0 && window.scrollY === 0) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+    
+    // Set viewport height for mobile browsers (address bar)
+    function setViewportHeight() {
+      const vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+    setViewportHeight();
+    window.addEventListener('resize', setViewportHeight);
+    window.addEventListener('orientationchange', setViewportHeight);
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,28 @@
+{
+  "name": "quickwear",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "customer:start": "cd apps/customer-app && npm start",
+    "partner:start": "cd apps/partner-app && npm start",
+    "delivery:start": "cd apps/delivery-app && npm start",
+    "customer:android": "cd apps/customer-app && npm run android",
+    "customer:ios": "cd apps/customer-app && npm run ios",
+    "partner:android": "cd apps/partner-app && npm run android",
+    "partner:ios": "cd apps/partner-app && npm run ios",
+    "delivery:android": "cd apps/delivery-app && npm run android",
+    "delivery:ios": "cd apps/delivery-app && npm run ios",
+    "delivery:web": "cd apps/delivery-app && npm run web"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "resolutions": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  }
+}
